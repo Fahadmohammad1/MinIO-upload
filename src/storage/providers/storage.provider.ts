@@ -12,4 +12,7 @@ export interface StorageProvider {
   fileExists(bucket: string, objectKey: string): Promise<boolean>;
 
   getPresignedUrl(options: PresignedUrlOptions): Promise<string>;
+
+  /** Creates the bucket if it does not already exist. */
+  ensureBucketExists(bucket: string): Promise<void>;
 }
