@@ -12,6 +12,7 @@ export interface UploadedFileInfo {
   size: number;
   mimeType: string;
   etag: string;
+  downloadUrl: string;
 }
 
 export interface UploadFileResult {

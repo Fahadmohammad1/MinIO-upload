@@ -31,6 +31,11 @@ export class FilesService {
       size: file.size,
     });
 
+    const downloadUrl = await this.storageService.getPresignedUrl({
+      bucket: BUCKET,
+      objectKey,
+    });
+
     return {
       file: {
         bucket: uploaded.bucket,
@@ -39,6 +44,7 @@ export class FilesService {
         size: uploaded.size,
         mimeType: uploaded.mimeType,
         etag: uploaded.etag,
+        downloadUrl,
       },
       preview,
     };
